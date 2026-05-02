@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Shannon</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:   #16213a;
+  --ink2:  #4a5a72;
+  --ink3:  #9aaabb;
+  --rule:  #e4e8ed;
+  --serif: 'EB Garamond', Georgia, serif;
+  --sans:  'Inter', system-ui, sans-serif;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+nav {
+  padding: 36px 52px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.nav-wordmark {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  padding-top: 4px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--ink3);
+  letter-spacing: 0.04em;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--ink); text-decoration: none; }
+.nav-links a.active { color: var(--ink); }
+
+main {
+  padding: 64px 52px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-intro {
+  max-width: 640px;
+  margin-bottom: 52px;
+}
+
+.contact-intro p {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+form {
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.field:last-of-type {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+
+.field label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 8px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1.5;
+  width: 100%;
+  -webkit-appearance: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: var(--ink3); }
+
+.field textarea {
+  resize: none;
+  min-height: 90px;
+}
+
+.field select { cursor: pointer; }
+
+.submit-btn {
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: none;
+  padding: 14px 28px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: opacity 0.15s;
+}
+
+.submit-btn:hover { opacity: 0.82; }
+
+.success-msg {
+  display: none;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+
+footer {
+  padding: 48px 52px 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foot-copy { font-size: 11px; color: var(--ink3); }
+
+.foot-links { display: flex; gap: 18px; }
+
+.foot-links a {
+  font-size: 11px;
+  color: var(--ink3);
+  transition: color 0.15s;
+}
+.foot-links a:hover { color: var(--ink2); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-wordmark">Shannon</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="contact-intro">
+    <p>Tell us what you are working on. We will respond with an honest assessment of what mathematics can do and whether we are the right firm for it.</p>
+  </div>
+
+  <form id="cform" action="https://formspree.io/f/mojrvryk" method="POST" onsubmit="handleSubmit(event)">
+    <div class="field">
+      <label>Name</label>
+      <input type="text" placeholder="Your name" required>
+    </div>
+    <div class="field">
+      <label>Organisation</label>
+      <input type="text" placeholder="Company or institution">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com" required>
+    </div>
+    <div class="field">
+      <label>Industry</label>
+      <select>
+        <option value="">Select</option>
+        <option>Manufacturing</option>
+        <option>Finance</option>
+        <option>Life sciences</option>
+        <option>Logistics</option>
+        <option>Energy</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>The problem</label>
+      <textarea placeholder="Describe the challenge you are facing."></textarea>
+    </div>
+    <button class="submit-btn" type="submit">Send enquiry</button>
+  </form>
+
+  <p class="success-msg" id="success">
+    Thank you. We will be in touch shortly.
+  </p>
+</main>
+
+<footer>
+  <div class="foot-copy">&copy; 2026 Shannon LLC. All rights reserved.</div>
+  <div class="foot-links">
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('cform');
+  const btn = form.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '0.5';
+  btn.disabled = true;
+
+  const res = await fetch(form.action, {
+    method: 'POST',
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  });
+
+  if (res.ok) {
+    form.style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  } else {
+    btn.textContent = 'Send enquiry';
+    btn.style.opacity = '1';
+    btn.disabled = false;
+    alert('Something went wrong. Please email us directly at contact@shannon.com');
+  }
+}
+</script>
+
+</body>
+</html>
